@@ -1,6 +1,6 @@
 # Lab Overview
 
-> **Note:** This document summarizes only the confirmed aspects of the completed lab exercise. Specific commands, Linux distribution details, network configurations, and screenshots are **Not Verified — Evidence Not Available** until supporting evidence is added.
+> **Note:** This document summarizes only the confirmed aspects of the completed lab exercise and the verified screenshots in `../screenshots/`. Exact Linux distribution, VM setup, and network isolation details remain **Not Verified — Evidence Not Available**.
 
 ## 1. Objective
 
@@ -8,23 +8,14 @@ The objective of this lab was to understand the mechanics of credential-harvesti
 
 ## 2. Confirmed Lab Components
 
-- **Operating System:** Linux (isolated lab environment)
-- **Simulation Tool:** SocialFish
-- **Simulated Page:** Cloned LinkedIn login page (for lab demonstration only)
-- **Test Inputs:** Fake credentials only
+- **Operating System:** Linux (isolated local lab; exact distribution/VM setup **Not Verified — Evidence Not Available**)
+- **Simulation Tool:** SocialFish (`v3.0Neptune`, running locally on Flask at `127.0.0.1:5000` / `0.0.0.0:5000`)
+- **Simulated Page:** Cloned LinkedIn login page (served locally for lab demonstration only)
+- **Test Inputs:** Fake credentials only (values redacted in screenshots)
 
-## 3. High-Level Lab Workflow
+## 3. Observed Lab Workflow (Supported by Screenshots)
 
-1. Set up SocialFish in an isolated Linux lab environment.
-2. Configured a simulated LinkedIn login page clone within the controlled lab.
-3. Submitted **fake credentials** to the simulated login page.
-4. Observed real-time credential capture on the lab console to understand how easily convincing login clones can harvest plaintext inputs.
-5. Reviewed defensive controls—specifically MFA and security awareness—that mitigate credential-harvesting risks.
-
-## 4. Missing Details to Populate
-
-Once you review your original lab notes or screenshots, consider adding:
-
-- Exact Linux distribution / VM setup used (e.g., Kali Linux / Ubuntu in VirtualBox/VMware).
-- Network isolation details (e.g., host-only or local-only testing).
-- Sanitized screenshots placed in `../screenshots/`.
+1. Started **SocialFish v3.0Neptune** locally and accessed the `/creds` dashboard ([01-socialfish-dashboard.png](../screenshots/01-socialfish-dashboard.png)).
+2. Served the cloned LinkedIn sign-in page at `http://127.0.0.1:5000` and entered fake test credentials ([02-cloned-linkedin-login.png](../screenshots/02-cloned-linkedin-login.png)).
+3. Observed real-time form capture at `http://0.0.0.0:5000/single/10`, showing the `session_key` field ([03-captured-email-output.png](../screenshots/03-captured-email-output.png)) and `session_password` field ([04-captured-password-output.png](../screenshots/04-captured-password-output.png)) with values redacted.
+4. Reviewed defensive controls—specifically MFA and security awareness—that mitigate credential-harvesting risks.

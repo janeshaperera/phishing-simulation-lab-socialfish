@@ -27,14 +27,25 @@ Based on the completed lab exercise:
 
 ---
 
-## 3. Evidence Status
+## 3. Lab Evidence & Walkthrough
 
-> **Evidence Note:** Screenshots and raw lab logs from this exercise are currently **Not Verified — Evidence Not Available** in this repository. No screenshots, commands, or capture outputs have been fabricated.
+All four screenshots below were captured in the isolated local Linux lab using **fake test credentials only** (credential values, App Token, and QR code redacted).
 
-- **Pending Evidence:**
-  - Sanitized screenshot of the Linux/SocialFish lab setup (`screenshots/`).
-  - Sanitized screenshot of the cloned login page in the isolated lab (`screenshots/`).
-  - Sanitized screenshot demonstrating real-time fake credential capture (`screenshots/`).
+### 3.1 SocialFish v3.0Neptune Server & Dashboard
+![SocialFish v3.0Neptune Server and Dashboard](screenshots/01-socialfish-dashboard.png)
+*SocialFish v3.0Neptune Flask application running locally (`127.0.0.1:5000`) alongside the `/creds` dashboard (App Token and QR code redacted).*
+
+### 3.2 Cloned LinkedIn Login Page (Fake Credentials)
+![Cloned LinkedIn Login Page with Fake Credentials](screenshots/02-cloned-linkedin-login.png)
+*Cloned LinkedIn sign-in page served locally at `http://127.0.0.1:5000` with fake test credentials entered (values redacted).*
+
+### 3.3 Real-Time Capture: Email (`session_key`)
+![Captured Email Field in SocialFish Output](screenshots/03-captured-email-output.png)
+*Real-time capture output at `http://0.0.0.0:5000/single/10` displaying the `session_key` field (value redacted).*
+
+### 3.4 Real-Time Capture: Password (`session_password`)
+![Captured Password Field in SocialFish Output](screenshots/04-captured-password-output.png)
+*Real-time capture output at `http://0.0.0.0:5000/single/10` displaying the `session_password` field (value redacted).*
 
 ---
 
@@ -59,11 +70,15 @@ For more details, see [Defense and Mitigation](documentation/defense-and-mitigat
 phishing-simulation-lab-socialfish/
 ├── README.md
 ├── LICENSE
-├── screenshots/                     # Reserved for sanitized lab screenshots (currently empty)
+├── screenshots/
+│   ├── 01-socialfish-dashboard.png      # SocialFish v3.0Neptune server & /creds dashboard (token redacted)
+│   ├── 02-cloned-linkedin-login.png     # Local cloned LinkedIn login page with fake credentials
+│   ├── 03-captured-email-output.png     # Captured fake email ('session_key') at /single/10
+│   └── 04-captured-password-output.png  # Captured fake password ('session_password') at /single/10
 └── documentation/
-    ├── lab-overview.md              # Lab scope, environment, and workflow summary
-    ├── defense-and-mitigation.md    # Phishing indicators, MFA, and security awareness takeaways
-    └── ethics-and-disclaimer.md     # Authorized lab boundaries and responsible use policy
+    ├── lab-overview.md                  # Lab scope, environment, and workflow summary
+    ├── defense-and-mitigation.md        # Phishing indicators, MFA, and security awareness takeaways
+    └── ethics-and-disclaimer.md         # Authorized lab boundaries and responsible use policy
 ```
 
 ---
